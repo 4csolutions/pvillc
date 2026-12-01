@@ -6,9 +6,10 @@ import frappe
 
 def validate_journal_entry(doc, method=None):
 	default_project = None
+	has_asset_project = frappe.db.has_column("Asset", "project")
 	for row in doc.accounts:
 		if not row.project:
-			if row.reference_type == "Asset" and row.reference_name:
+			if has_asset_project and row.reference_type == "Asset" and row.reference_name:
 				project = frappe.db.get_value("Asset", row.reference_name, "project")
 				if project:
 					row.project = project
