@@ -11,15 +11,14 @@ app_license = "mit"
 # required_apps = []
 
 # Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "pvi",
-# 		"logo": "/assets/pvi/logo.png",
-# 		"title": "Petrovision International LLC",
-# 		"route": "/pvi",
-# 		"has_permission": "pvi.api.permission.has_app_permission"
-# 	}
-# ]
+add_to_apps_screen = [
+	{
+		"name": "pvillc",
+		"logo": "/assets/pvillc/images/pvillc-logo.svg",
+		"title": "Petrovision",
+		"route": "/app/petrovision",
+	}
+]
 
 # Includes in <head>
 # ------------------

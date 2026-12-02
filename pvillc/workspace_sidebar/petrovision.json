@@ -1,0 +1,53 @@
+{
+ "app": "pvillc",
+ "creation": "2026-12-02 22:25:00.000000",
+ "docstatus": 0,
+ "doctype": "Workspace Sidebar",
+ "header_icon": "globe",
+ "idx": 0,
+ "items": [
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "home",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Petrovision",
+   "link_to": "Petrovision",
+   "link_type": "Workspace",
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "truck",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Logistics Tracker",
+   "link_to": "Logistics Tracker",
+   "link_type": "DocType",
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "file-text",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Proforma Invoice",
+   "link_to": "Proforma Invoice",
+   "link_type": "DocType",
+   "show_arrow": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-02 22:25:00.000000",
+ "modified_by": "Administrator",
+ "module": "Petrovision International LLC",
+ "name": "Petrovision",
+ "owner": "Administrator",
+ "standard": 1,
+ "title": "Petrovision"
+}
