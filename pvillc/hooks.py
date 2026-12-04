@@ -14,7 +14,7 @@ app_license = "mit"
 add_to_apps_screen = [
 	{
 		"name": "pvillc",
-		"logo": "/assets/pvillc/images/pvillc-logo.svg",
+		"logo": "/assets/pvillc/images/pvillc-logo.png",
 		"title": "Petrovision",
 		"route": "/app/petrovision",
 	}
