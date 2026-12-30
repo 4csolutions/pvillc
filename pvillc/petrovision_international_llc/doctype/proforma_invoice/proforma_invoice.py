@@ -26,6 +26,7 @@ class ProformaInvoice(Document):
 		self.customer = so_doc.customer
 		self.customer_name = so_doc.customer_name
 		self.company = so_doc.company
+		self.net_total = so_doc.net_total
 		self.grand_total = so_doc.grand_total
 
 	def calculate_amounts(self):
@@ -33,7 +34,8 @@ class ProformaInvoice(Document):
 		if pct <= 0 or pct > 100:
 			frappe.throw(_("Percentage must be greater than 0 and less than or equal to 100."))
 
-		self.advance_amount = flt(self.grand_total) * (pct / 100.0)
+		base_amount = flt(self.net_total) if self.vat_option == "Without VAT" else flt(self.grand_total)
+		self.advance_amount = base_amount * (pct / 100.0)
 
 	def set_status(self):
 		if self.docstatus == 0:

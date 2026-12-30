@@ -13,7 +13,9 @@
   "column_break_1",
   "company",
   "posting_date",
+  "vat_option",
   "percentage",
+  "net_total",
   "grand_total",
   "advance_amount",
   "status",
@@ -80,12 +82,28 @@
    "read_only": 1
   },
   {
+   "default": "With VAT",
+   "fieldname": "vat_option",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "VAT Option",
+   "options": "With VAT\nWithout VAT",
+   "reqd": 1
+  },
+  {
    "default": "100.0",
    "fieldname": "percentage",
    "fieldtype": "Percent",
    "in_list_view": 1,
    "label": "Percentage",
    "reqd": 1
+  },
+  {
+   "fieldname": "net_total",
+   "fieldtype": "Currency",
+   "label": "Sales Order Net Total",
+   "options": "company:default_currency",
+   "read_only": 1
   },
   {
    "fieldname": "grand_total",
@@ -129,7 +147,7 @@
    "link_fieldname": "custom_proforma_invoice"
   }
  ],
- "modified": "2026-07-23 11:41:32.915754",
+ "modified": "2026-12-30 18:30:00.000000",
  "modified_by": "Administrator",
  "module": "Petrovision International LLC",
  "name": "Proforma Invoice",

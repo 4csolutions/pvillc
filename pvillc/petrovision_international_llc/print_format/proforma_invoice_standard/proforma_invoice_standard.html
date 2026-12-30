@@ -148,6 +148,16 @@
                     <td colspan="4" class="text-right text-bold">{{ _("Discount") }}</td>
                     <td class="text-right">{{ so_doc.get_formatted("discount_amount", so_doc) }}</td>
                 </tr>
+                {% endif %}
+                {% if doc.vat_option == "Without VAT" %}
+                <tr>
+                    <td colspan="4" class="text-right text-bold">
+                        <b>{{ _("Net Total") }} {{ "(" + so_doc.currency +")" }}</b>
+                    </td>
+                    <td class="text-right text-bold">{{ so_doc.get_formatted("net_total", so_doc) }}</td>
+                </tr>
+                {% else %}
+                {% if so_doc.discount_amount %}
                 <tr>
                     <td colspan="4" class="text-right text-bold">{{ _("Net Total") }}</td>
                     <td class="text-right">{{ so_doc.get_formatted("net_total", so_doc) }}</td>
@@ -165,6 +175,7 @@
                     </td>
                     <td class="text-right text-bold" >{{ so_doc.get_formatted("grand_total") }}</td>
                 </tr>
+                {% endif %}
                 <tr>
                     <td colspan="4" class="text-right text-bold">
                         <b>{{ _("Invoice Percentage") }}</b>

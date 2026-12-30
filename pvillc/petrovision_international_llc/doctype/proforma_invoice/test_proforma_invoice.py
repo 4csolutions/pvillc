@@ -15,18 +15,29 @@ class TestProformaInvoice(IntegrationTestCase):
 		self.so.submit()
 
 	def test_proforma_invoice_workflow(self):
-		# Create Proforma Invoice for 30% of Sales Order value
+		# Create Proforma Invoice for 30% of Sales Order value (With VAT -> Grand Total)
 		pi = frappe.new_doc("Proforma Invoice")
 		pi.sales_order = self.so.name
 		pi.posting_date = frappe.utils.today()
+		pi.vat_option = "With VAT"
 		pi.percentage = 30.0
 		pi.save()
 
 		# Verify amounts are calculated correctly on save/validate
 		expected_advance = self.so.grand_total * 0.3
+		self.assertEqual(pi.net_total, self.so.net_total)
 		self.assertEqual(pi.grand_total, self.so.grand_total)
 		self.assertAlmostEqual(pi.advance_amount, expected_advance)
 		self.assertEqual(pi.status, "Draft")
+
+		# Switch to Without VAT -> should calculate on Net Total
+		pi.vat_option = "Without VAT"
+		pi.save()
+		self.assertAlmostEqual(pi.advance_amount, self.so.net_total * 0.3)
+
+		# Switch back to With VAT for submission and payment test
+		pi.vat_option = "With VAT"
+		pi.save()
 
 		# Submit Proforma Invoice
 		pi.submit()
